@@ -1,5 +1,5 @@
 diff --git a/fpdfsdk/fpdf_view.cpp b/fpdfsdk/fpdf_view.cpp
-index f45010fea..9f99f0616 100644
+index 94055a0a8..fbe5c70b5 100644
 --- a/fpdfsdk/fpdf_view.cpp
 +++ b/fpdfsdk/fpdf_view.cpp
 @@ -66,6 +66,9 @@
@@ -12,7 +12,7 @@ index f45010fea..9f99f0616 100644
  #endif
  
  #ifdef PDF_ENABLE_XFA
-@@ -114,6 +117,11 @@ namespace {
+@@ -115,6 +118,11 @@ namespace {
  
  bool g_bLibraryInitialized = false;
  
@@ -24,7 +24,7 @@ index f45010fea..9f99f0616 100644
  RetainPtr<const CPDF_Object> GetXFAEntryFromDocument(const CPDF_Document* doc) {
    const CPDF_Dictionary* root = doc->GetRoot();
    if (!root) {
-@@ -202,6 +210,23 @@ FPDF_InitLibraryWithConfig(const FPDF_LIBRARY_CONFIG* config) {
+@@ -203,6 +211,23 @@ FPDF_InitLibraryWithConfig(const FPDF_LIBRARY_CONFIG* config) {
    if (g_bLibraryInitialized) {
      return;
    }
@@ -47,8 +47,8 @@ index f45010fea..9f99f0616 100644
 +
    CFX_Timer::InitializeGlobals();
  
-   CFX_GEModule::RendererType renderer_type =
-@@ -259,16 +284,15 @@ FPDF_InitLibraryWithConfig(const FPDF_LIBRARY_CONFIG* config) {
+ #if defined(PDF_USE_SKIA) && defined(PDF_USE_AGG)
+@@ -277,16 +302,14 @@ FPDF_InitLibraryWithConfig(const FPDF_LIBRARY_CONFIG* config) {
    CPDFXFA_ModuleInit();
  #endif  // PDF_ENABLE_XFA
  
@@ -69,11 +69,10 @@ index f45010fea..9f99f0616 100644
    }
 +  IJS_Runtime::Initialize(0, g_isolate, g_platform, isolate_per_document);
 +#endif  // PDF_ENABLE_V8
-+
+ 
    g_bLibraryInitialized = true;
  }
- 
-@@ -288,6 +312,19 @@ FPDF_EXPORT void FPDF_CALLCONV FPDF_DestroyLibrary() {
+@@ -307,6 +330,19 @@ FPDF_EXPORT void FPDF_CALLCONV FPDF_DestroyLibrary() {
    CFX_GEModule::Destroy();
    CFX_Timer::DestroyGlobals();
  
