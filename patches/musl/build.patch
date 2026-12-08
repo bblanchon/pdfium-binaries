@@ -1,5 +1,5 @@
 diff --git a/config/BUILDCONFIG.gn b/config/BUILDCONFIG.gn
-index 147226d..7e0dfe0 100644
+index 4e1a4d6bb..021e9470f 100644
 --- a/config/BUILDCONFIG.gn
 +++ b/config/BUILDCONFIG.gn
 @@ -135,6 +135,9 @@ declare_args() {
@@ -11,8 +11,8 @@ index 147226d..7e0dfe0 100644
 +
    # Set to true when compiling with the Clang compiler.
    is_clang = current_os != "linux" ||
-              (current_cpu != "s390x" && current_cpu != "s390" &&
-@@ -255,7 +258,9 @@ if (target_os == "android") {
+              (current_cpu != "mips" && current_cpu != "mips64")
+@@ -264,7 +267,9 @@ if (target_os == "android") {
    _default_toolchain = "//build/toolchain/android:android_clang_$target_cpu"
  } else if (target_os == "chromeos" || target_os == "linux") {
    # See comments in build/toolchain/cros/BUILD.gn about board compiles.
@@ -24,10 +24,10 @@ index 147226d..7e0dfe0 100644
    } else {
      _default_toolchain = "//build/toolchain/linux:$target_cpu"
 diff --git a/config/compiler/BUILD.gn b/config/compiler/BUILD.gn
-index 5103543..eac7af8 100644
+index 867471391..48efb9efa 100644
 --- a/config/compiler/BUILD.gn
 +++ b/config/compiler/BUILD.gn
-@@ -394,7 +394,7 @@ config("compiler") {
+@@ -466,7 +466,7 @@ config("compiler") {
          }
        } else if (is_chromeos) {
          cflags += [ "-fstack-protector-strong" ]
@@ -36,3 +36,12 @@ index 5103543..eac7af8 100644
          if (current_os != "aix") {
            # Not available on aix.
            cflags += [ "-fstack-protector" ]
+@@ -712,7 +712,7 @@ config("compiler") {
+       cflags_cc += [ "/Zc:__cplusplus" ]
+     }
+   } else {
+-    cflags_c += [ "-std=c23" ]
++    cflags_c += [ "-std=c2x", "-U__STDC_VERSION__", "-D__STDC_VERSION__=202311L" ]
+ 
+     if (use_cxx23) {
+       cflags_cc += [ "-std=c++23" ]
