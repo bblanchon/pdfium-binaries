@@ -918,6 +918,19 @@ jobs:
           Commits between \`$PREVIOUS_REV\` and \`$CURRENT_REV\`:
           END
           git -C "pdfium" log origin/${PREVIOUS_REV}.. --pretty=format:'* [%s](https://pdfium.googlesource.com/pdfium/+/%H)' >> RELEASE.md
+      - name: List revisions
+        continue-on-error: true
+        run: |
+          cat <<END >> RELEASE.md
+          ### Revisions
+          The following repositories were checked out to make this build.
+          | Repository | Revision |
+          | ---------- | -------- |
+          END
+          find pdfium -name .git -prune -exec sh -c '
+            cd "${1%/.git}"
+            echo "| [${1%/.git}]($(git config remote.origin.url)) | $(git rev-parse HEAD) |"
+          ' sh {} \; | tee -a RELEASE.md
         env:
           BRANCH: ${{ github.event.inputs.branch }}
           LATEST_RELEASE_URL: ${{ format('{0}/repos/{1}/releases/latest', github.api_url, github.repository) }}
