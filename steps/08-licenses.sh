@@ -24,6 +24,9 @@ while read -r LIBRARY; do
     bigint)
       cp  "$SOURCE_DIR/third_party/bigint/LICENSE" "$OUTPUT_DIR/bigint.txt"
       ;;
+    brotli)
+      cp  "$SOURCE_DIR/third_party/brotli/src/LICENSE" "$OUTPUT_DIR/brotli.txt"
+      ;;
     catapult)
       cp "$SOURCE_DIR/third_party/catapult/LICENSE" "$OUTPUT_DIR/catapult.txt"
       ;;
@@ -73,6 +76,9 @@ while read -r LIBRARY; do
       ;;
     libunwind)
       cp "$SOURCE_DIR/third_party/libunwind/src/LICENSE.TXT" "$OUTPUT_DIR/libunwind.txt"
+      ;;
+    libyuv)
+      cp "$SOURCE_DIR/third_party/libyuv/LICENSE" "$OUTPUT_DIR/libyuv.txt"
       ;;
     llvm-libc)
       cp "$SOURCE_DIR/third_party/llvm-libc/src/LICENSE.TXT" "$OUTPUT_DIR/llvm-libc.txt"
