@@ -130,3 +130,5 @@ BUILD=$(echo "$VERSION" | cut -d. -f3)
 PATCH=$(echo "$VERSION" | cut -d. -f4)
 END
 fi
+
+gclient revinfo --actual --output-json "$STAGING/revinfo.json"
