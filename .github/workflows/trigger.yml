@@ -36,6 +36,11 @@ jobs:
           --field enable_v8=true \
           --field release=true \
           --field nuget=true
+        cat <<END >>$GITHUB_STEP_SUMMARY
+        ## Triggered PDFium build
+        - Branch = \`$BRANCH\`
+        - Version = \`$VERSION\`
+        END
       env:
         GH_REPO: ${{ github.repository }}
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
