@@ -1,8 +1,8 @@
 diff --git a/config/compiler/BUILD.gn b/config/compiler/BUILD.gn
-index 91780b489..6ba5c4855 100644
+index dbcb15f..f7734bf 100644
 --- a/config/compiler/BUILD.gn
 +++ b/config/compiler/BUILD.gn
-@@ -669,14 +669,6 @@ config("compiler") {
+@@ -668,14 +668,6 @@ config("compiler") {
        cflags += [ "-ffp-contract=off" ]
      }
  
@@ -17,7 +17,7 @@ index 91780b489..6ba5c4855 100644
      # TODO(crbug.com/587906184): Remove once issues are resolved.
      if (!is_wasm) {
        if (is_win) {
-@@ -1109,7 +1101,7 @@ config("linker") {
+@@ -1120,7 +1112,7 @@ config("linker") {
  
    if (is_linux || is_chromeos || is_android || is_fuchsia) {
      ldflags += [
@@ -26,3 +26,13 @@ index 91780b489..6ba5c4855 100644
        "-Wl,-z,relro",
      ]
  
+diff --git a/rust/known-target-triples.txt b/rust/known-target-triples.txt
+index fc4780b..b029703 100644
+--- a/rust/known-target-triples.txt
++++ b/rust/known-target-triples.txt
+@@ -43,3 +43,5 @@ x86_64-unknown-fuchsia
+ x86_64-unknown-linux-gnu
+ powerpc64le-unknown-linux-gnu
+ s390x-unknown-linux-gnu
++mipsel-unknown-linux-gnu
++mips64el-unknown-linux-gnu

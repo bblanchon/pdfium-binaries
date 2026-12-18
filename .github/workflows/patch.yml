@@ -42,6 +42,7 @@ jobs:
             pdfium/**/*.gn
             pdfium/**/*.gni
             pdfium/**/*.py
+            pdfium/build/rust/known-target-triples.txt
           retention-days: 1
 
   apply-patches:
