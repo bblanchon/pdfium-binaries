@@ -1,8 +1,8 @@
 diff --git a/config/BUILDCONFIG.gn b/config/BUILDCONFIG.gn
-index 12595c1e3..dc906cb43 100644
+index 7e5ebec41..3b25adf8c 100644
 --- a/config/BUILDCONFIG.gn
 +++ b/config/BUILDCONFIG.gn
-@@ -286,11 +286,7 @@ if (target_os == "android") {
+@@ -296,11 +296,7 @@ if (target_os == "android") {
  } else if (target_os == "zos") {
    _default_toolchain = "//build/toolchain/zos:$target_cpu"
  } else if (target_os == "emscripten") {
@@ -16,10 +16,10 @@ index 12595c1e3..dc906cb43 100644
    assert(false, "Unsupported target_os: $target_os")
  }
 diff --git a/config/compiler/BUILD.gn b/config/compiler/BUILD.gn
-index e1da11405..7a8dddecd 100644
+index 91780b489..16262de2c 100644
 --- a/config/compiler/BUILD.gn
 +++ b/config/compiler/BUILD.gn
-@@ -355,6 +355,8 @@ config("compiler") {
+@@ -367,6 +367,8 @@ config("compiler") {
      configs += [ "//build/config/aix:compiler" ]
    } else if (current_os == "zos") {
      configs += [ "//build/config/zos:compiler" ]
@@ -28,7 +28,7 @@ index e1da11405..7a8dddecd 100644
    }
  
    configs += [
-@@ -457,7 +459,7 @@ config("compiler") {
+@@ -467,7 +469,7 @@ config("compiler") {
        } else if (is_chromeos) {
          cflags += [ "-fstack-protector-strong" ]
        } else if (is_posix || is_fuchsia) {
@@ -37,6 +37,46 @@ index e1da11405..7a8dddecd 100644
            # Not available on aix.
            cflags += [ "-fstack-protector" ]
          }
+diff --git a/config/rust.gni b/config/rust.gni
+index e47597d96..585e678f1 100644
+--- a/config/rust.gni
++++ b/config/rust.gni
+@@ -147,7 +147,7 @@ use_chromium_rust_toolchain = rust_sysroot_absolute == ""
+ rustc_nightly_capability = use_chromium_rust_toolchain || build_with_chromium
+ 
+ # Platform support for the Rust toolchain.
+-chromium_toolchain_supports_platform = !is_wasm
++chromium_toolchain_supports_platform = true
+ custom_toolchain_supports_platform = true
+ 
+ # Not all target triples (GN toolchains) are supported by the Rust compiler.
+@@ -353,6 +353,8 @@ if (is_linux || is_chromeos) {
+   } else {
+     assert(false, "Architecture not supported")
+   }
++} else if (is_wasm) {
++  rust_abi_target = "wasm32-unknown-emscripten"
+ } else if (is_mac) {
+   if (current_cpu == "arm64") {
+     rust_abi_target = "aarch64-apple-darwin"
+@@ -414,6 +416,8 @@ if (current_cpu == "x86") {
+   rust_target_arch = "riscv64"
+ } else if (current_cpu == "loong64") {
+   rust_target_arch = "loongarch64"
++} else if (current_cpu == "wasm") {
++  rust_target_arch = "wasm32"
+ }
+ 
+ assert(!toolchain_has_rust || rust_target_arch != "")
+diff --git a/rust/known-target-triples.txt b/rust/known-target-triples.txt
+index fc4780bf6..9cb10f98f 100644
+--- a/rust/known-target-triples.txt
++++ b/rust/known-target-triples.txt
+@@ -43,3 +43,4 @@ x86_64-unknown-fuchsia
+ x86_64-unknown-linux-gnu
+ powerpc64le-unknown-linux-gnu
+ s390x-unknown-linux-gnu
++wasm32-unknown-emscripten
 diff --git a/toolchain/wasm/BUILD.gn b/toolchain/wasm/BUILD.gn
 index 6bdb7db77..1dd9adf08 100644
 --- a/toolchain/wasm/BUILD.gn
