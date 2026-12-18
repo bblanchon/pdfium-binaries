@@ -83,6 +83,9 @@ while read -r LIBRARY; do
     llvm-libc)
       cp "$SOURCE_DIR/third_party/llvm-libc/src/LICENSE.TXT" "$OUTPUT_DIR/llvm-libc.txt"
       ;;
+    rust)
+      cp "$SOURCE_DIR/third_party/rust-toolchain/share/doc/rustc/COPYRIGHT-library.html" "$OUTPUT_DIR/rust-library.html"
+      ;;
     simdutf)
       cp "$SOURCE_DIR/third_party/simdutf/LICENSE" "$OUTPUT_DIR/simdutf.txt"
       ;;
