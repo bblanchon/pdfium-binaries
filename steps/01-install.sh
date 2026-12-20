@@ -4,7 +4,7 @@ PATH_FILE=${GITHUB_PATH:-$PWD/.path}
 TARGET_OS=${PDFium_TARGET_OS:?}
 TARGET_ENVIRONMENT=${PDFium_TARGET_ENVIRONMENT:-}
 TARGET_CPU=${PDFium_TARGET_CPU:?}
-CURRENT_CPU=${PDFium_CURRENT_CPU:-x64}
+HOST_CPU=${PDFium_HOST_CPU:-x64}
 MUSL_URL=${MUSL_URL:-https://musl.cc}
 ENABLE_V8=${PDFium_ENABLE_V8:-false}
 
@@ -120,7 +120,7 @@ case "$TARGET_OS" in
     ;;
 
   win)
-    if [ ! -d "$WindowsSDK_DIR/$TARGET_CPU" ]; then
+    if [[ ! -d "$WindowsSDK_DIR/$TARGET_CPU" || ! -d "$WindowsSDK_DIR/$HOST_CPU" ]]; then
       WindowsSDK_INSTALLER="$TEMP/winsdksetup.exe"
 
       curl -sL -o "$WindowsSDK_INSTALLER" "$WindowsSDK_URL"
@@ -128,12 +128,13 @@ case "$TARGET_OS" in
       MSYS2_ARG_CONV_EXCL="*" "$WindowsSDK_INSTALLER" \
         /features \
         "OptionId.DesktopCPP$TARGET_CPU" \
+        "OptionId.DesktopCPP$HOST_CPU" \
         /ceip off \
         /quiet \
         /norestart
     fi
 
-    echo "$WindowsSDK_DIR/$CURRENT_CPU" >> "$PATH_FILE"
+    echo "$WindowsSDK_DIR/$HOST_CPU" >> "$PATH_FILE"
     ;;
 
   mac|ios)
