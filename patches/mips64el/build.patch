@@ -26,6 +26,19 @@ index dbcb15f..f7734bf 100644
        "-Wl,-z,relro",
      ]
  
+diff --git a/modules/unified/generate_system_modulemap.py b/modules/unified/generate_system_modulemap.py
+index f573025..7bb12e3 100755
+--- a/modules/unified/generate_system_modulemap.py
++++ b/modules/unified/generate_system_modulemap.py
+@@ -26,7 +26,7 @@ _REQUIRES_RE = re.compile(r'^\s*requires\s+(.*)')
+ # This needs to match all triple dirs that exist in root_include_dir in the
+ # sysroot.
+ _TRIPLE = re.compile(
+-    '^(.*)-(linux|cros)-(gnu|gnueabi|gnueabihf|android|androideabi)$'
++    '^(.*)-(linux|cros)-(gnu|gnueabi|gnueabihf|gnuabi64|gnuabin32|android|androideabi)$'
+ )
+ _DEBUG_SOURCE = '/tmp/debug_generate_system_modulemap.cc'
+ _DEBUG_SCRIPT = pathlib.Path('/tmp/debug_generate_system_modulemap.sh')
 diff --git a/modules/unified/modulemap_config.py b/modules/unified/modulemap_config.py
 index 9ee584c..347abdb 100644
 --- a/modules/unified/modulemap_config.py
