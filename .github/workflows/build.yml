@@ -102,6 +102,7 @@ jobs:
       - name: Install (1/2)
         run: steps/01-install.sh
         shell: bash
+        timeout-minutes: 10
       - name: Checkout PDFium
         run: steps/02-checkout.sh
         shell: bash
