@@ -26,6 +26,18 @@ index dbcb15f..f7734bf 100644
        "-Wl,-z,relro",
      ]
  
+diff --git a/modules/unified/modulemap_config.py b/modules/unified/modulemap_config.py
+index 9ee584c..347abdb 100644
+--- a/modules/unified/modulemap_config.py
++++ b/modules/unified/modulemap_config.py
+@@ -184,6 +184,7 @@ def headers(os):
+         Header('sched.h'),
+         AllowedHeader('semaphore.h'),
+         Header('setjmp.h'),
++        AllowedHeader('sgidefs.h'),
+         Header('signal.h'),
+         # corecrt_wstring needs to be exported since it provides wcscmp
+         Header('string.h', exists=is_win, exports=['*', 'corecrt_wstring']),
 diff --git a/rust/known-target-triples.txt b/rust/known-target-triples.txt
 index fc4780b..b029703 100644
 --- a/rust/known-target-triples.txt
