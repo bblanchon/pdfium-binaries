@@ -833,7 +833,7 @@ jobs:
           user: ${{ vars.NUGET_USER }}
       - name: Push to nuget.org
         if: startsWith(github.event.inputs.branch, 'chromium/') && github.event.inputs.version && github.event.inputs.nuget == 'true'
-        run: nuget push -Source nuget.org -ApiKey "$NUGET_API_KEY" *.nupkg
+        run: nuget push -Source nuget.org -ApiKey "$NUGET_API_KEY" -SkipDuplicate *.nupkg
         env:
           NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
 
