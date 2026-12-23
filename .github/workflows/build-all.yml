@@ -935,10 +935,18 @@ jobs:
           BUNDLE_PATH: ${{ steps.provenance.outputs.bundle-path }}
       - name: Publish Release
         run: |
+          # HACK: `gh release create --target <sha>` makes the API require the `workflows`
+          # permission when the commit is behind the default branch (e.g. its workflow files
+          # differ), which GITHUB_TOKEN can't have.
+          # Create the tag explicitly with `gh api` and let `gh release` use it instead.
+          # See https://github.com/cli/cli/issues/9514
+          gh api "repos/$GH_REPO/git/refs" \
+            -f ref="refs/tags/$BRANCH" \
+            -f sha="$GITHUB_SHA"
           gh release create "$BRANCH" \
             pdfium-*.tgz \
             pdfium-attestation.json \
-            --target "$GITHUB_SHA" \
+            --verify-tag \
             --title "PDFium $VERSION" \
             --notes-file RELEASE.md
         env:
