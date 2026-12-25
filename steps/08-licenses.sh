@@ -65,7 +65,7 @@ while read -r LIBRARY; do
       cp "$SOURCE_DIR/third_party/libpng/LICENSE" "$OUTPUT_DIR/libpng.txt"
       ;;
     libjpeg_turbo|jpeg)
-      cp "$SOURCE_DIR/third_party/libjpeg_turbo/LICENSE.md" "$OUTPUT_DIR/libjpeg_turbo.md"
+      sed 's/(README\.ijg)/(libjpeg_turbo.ijg)/' "$SOURCE_DIR/third_party/libjpeg_turbo/LICENSE.md" > "$OUTPUT_DIR/libjpeg_turbo.md"
       cp "$SOURCE_DIR/third_party/libjpeg_turbo/README.ijg" "$OUTPUT_DIR/libjpeg_turbo.ijg"
       ;;
     libopenjpeg|libopenjpeg2|fx_libopenjpeg)
