@@ -99,10 +99,23 @@ jobs:
       - name: Set environment variables
         run: steps/00-environment.sh
         shell: bash
+      - name: Restore musl toolchain
+        id: musl-cache
+        if: inputs.target_environment == 'musl'
+        uses: actions/cache/restore@v6
+        with:
+          path: musl
+          key: musl-${{ inputs.target_cpu }}
       - name: Install (1/2)
         run: steps/01-install.sh
         shell: bash
         timeout-minutes: 10
+      - name: Cache musl toolchain
+        if: inputs.target_environment == 'musl' && steps.musl-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: musl
+          key: ${{ steps.musl-cache.outputs.cache-primary-key }}
       - name: Checkout PDFium
         run: steps/02-checkout.sh
         shell: bash
