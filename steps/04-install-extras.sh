@@ -16,21 +16,7 @@ case "$TARGET_OS" in
     build/linux/sysroot_scripts/install-sysroot.py "--arch=$TARGET_CPU"
 
     if [ "$TARGET_ENVIRONMENT" == "musl" ]; then
-      case "$TARGET_CPU" in
-        x86)
-          MUSL_VERSION="i686-linux-musl-cross"
-          ;;
-        x64)
-          MUSL_VERSION="x86_64-linux-musl-cross"
-          ;;
-        arm)
-          MUSL_VERSION="arm-linux-musleabihf-cross"
-          ;;
-        arm64)
-          MUSL_VERSION="aarch64-linux-musl-cross"
-          ;;
-      esac
-      ln -sf "$ROOT/$MUSL_VERSION" "third_party/$MUSL_VERSION"
+      ln -sf "$ROOT/musl" "third_party/musl"
     fi
     ;;
 

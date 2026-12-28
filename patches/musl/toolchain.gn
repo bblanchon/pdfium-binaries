@@ -1,7 +1,7 @@
 import("//build/toolchain/gcc_toolchain.gni")
 
 gcc_toolchain("x86") {
-  toolprefix = "//third_party/i686-linux-musl-cross/bin/i686-linux-musl-"
+  toolprefix = "//third_party/musl/x86/bin/i686-linux-musl-"
 
   cc = rebase_path("${toolprefix}gcc")
   cxx = rebase_path("${toolprefix}g++")
@@ -23,7 +23,7 @@ gcc_toolchain("x86") {
 }
 
 gcc_toolchain("x64") {
-  toolprefix = "//third_party/x86_64-linux-musl-cross/bin/x86_64-linux-musl-"
+  toolprefix = "//third_party/musl/x64/bin/x86_64-linux-musl-"
 
   cc = rebase_path("${toolprefix}gcc")
   cxx = rebase_path("${toolprefix}g++")
@@ -45,7 +45,7 @@ gcc_toolchain("x64") {
 }
 
 gcc_toolchain("arm") {
-  toolprefix = "//third_party/arm-linux-musleabihf-cross/bin/arm-linux-musleabihf-"
+  toolprefix = "//third_party/musl/arm/bin/arm-linux-musleabihf-"
 
   cc = rebase_path("${toolprefix}gcc")
   cxx = rebase_path("${toolprefix}g++")
@@ -67,7 +67,7 @@ gcc_toolchain("arm") {
 }
 
 gcc_toolchain("arm64") {
-  toolprefix = "//third_party/aarch64-linux-musl-cross/bin/aarch64-linux-musl-"
+  toolprefix = "//third_party/musl/arm64/bin/aarch64-linux-musl-"
 
   cc = rebase_path("${toolprefix}gcc")
   cxx = rebase_path("${toolprefix}g++")

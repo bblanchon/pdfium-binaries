@@ -10,7 +10,7 @@
 /staging/
 /build/
 *.tgz
-/*-musl*-cross/
+/musl/
 /android-ndk*
 /conda/out/
 /.gcs_entries
